@@ -1,0 +1,106 @@
+[
+  {
+    "caseId": "B1",
+    "method": "GET",
+    "path": "/books",
+    "query": {
+      "size": 0
+    },
+    "expectedStatus": 400
+  },
+  {
+    "caseId": "B2",
+    "method": "GET",
+    "path": "/books",
+    "query": {
+      "size": 1
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "B3",
+    "method": "GET",
+    "path": "/books",
+    "query": {
+      "size": 10
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "B4",
+    "method": "GET",
+    "path": "/books",
+    "query": {
+      "size": 50
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "B5",
+    "method": "GET",
+    "path": "/books",
+    "query": {
+      "size": 51
+    },
+    "expectedStatus": 400
+  },
+  {
+    "caseId": "L1",
+    "method": "GET",
+    "path": "/loans",
+    "query": {},
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "L2",
+    "method": "GET",
+    "path": "/loans",
+    "query": {
+      "readerId": "R01"
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "L3",
+    "method": "GET",
+    "path": "/loans",
+    "query": {
+      "readerId": "R02"
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "P1",
+    "method": "POST",
+    "path": "/holds/preview",
+    "body": {
+      "site": "MAIN"
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "P2",
+    "method": "POST",
+    "path": "/holds/preview",
+    "body": {
+      "site": "WEST"
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "P3",
+    "method": "POST",
+    "path": "/holds/preview",
+    "body": {
+      "site": "NORTH"
+    },
+    "expectedStatus": 400
+  },
+  {
+    "caseId": "C1",
+    "method": "GET",
+    "path": "/categories",
+    "query": {},
+    "expectedStatus": 200
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "caseId": "N1",
+    "method": "POST",
+    "path": "/renewals/preview",
+    "body": {
+      "days": 7
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "N2",
+    "method": "POST",
+    "path": "/renewals/preview",
+    "body": {
+      "days": 15
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "N3",
+    "method": "POST",
+    "path": "/renewals/preview",
+    "body": {
+      "days": 30
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "N4",
+    "method": "POST",
+    "path": "/renewals/preview",
+    "body": {
+      "days": 31
+    },
+    "expectedStatus": 400
+  },
+  {
+    "caseId": "N5",
+    "method": "POST",
+    "path": "/renewals/preview",
+    "body": {
+      "days": 0
+    },
+    "expectedStatus": 400
+  },
+  {
+    "caseId": "S1",
+    "method": "POST",
+    "path": "/seats/check",
+    "body": {},
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "M1",
+    "method": "GET",
+    "path": "/notices",
+    "query": {
+      "category": "NEWS"
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "M2",
+    "method": "GET",
+    "path": "/notices",
+    "query": {
+      "category": "EVENT"
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "M3",
+    "method": "GET",
+    "path": "/notices",
+    "query": {
+      "category": "OTHER"
+    },
+    "expectedStatus": 400
+  },
+  {
+    "caseId": "F1",
+    "method": "GET",
+    "path": "/branches",
+    "query": {
+      "page": 1
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "F2",
+    "method": "GET",
+    "path": "/branches",
+    "query": {
+      "page": 10
+    },
+    "expectedStatus": 200
+  },
+  {
+    "caseId": "F3",
+    "method": "GET",
+    "path": "/branches",
+    "query": {
+      "page": 11
+    },
+    "expectedStatus": 400
+  }
+]

@@ -1,0 +1,205 @@
+{
+  "group": "eval",
+  "status": "AI 辅助拟定，待学生独立复核",
+  "changes": [
+    {
+      "changeId": "eval-N",
+      "method": "POST",
+      "path": "/renewals/preview",
+      "location": "body",
+      "field": "days",
+      "rule": "maximum",
+      "from": 30,
+      "to": 14
+    },
+    {
+      "changeId": "eval-S",
+      "method": "POST",
+      "path": "/seats/check",
+      "location": "body",
+      "field": "roomId",
+      "rule": "required",
+      "from": false,
+      "to": true
+    },
+    {
+      "changeId": "eval-M",
+      "method": "GET",
+      "path": "/notices",
+      "location": "query",
+      "field": "category",
+      "rule": "enum",
+      "from": [
+        "NEWS",
+        "EVENT"
+      ],
+      "to": [
+        "NEWS",
+        "SERVICE"
+      ]
+    }
+  ],
+  "v2Decisions": [
+    {
+      "caseId": "N1",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "N2",
+      "decision": "revise",
+      "expectedStatus": 400,
+      "changeId": "eval-N"
+    },
+    {
+      "caseId": "N3",
+      "decision": "revise",
+      "expectedStatus": 400,
+      "changeId": "eval-N"
+    },
+    {
+      "caseId": "N4",
+      "decision": "reuse",
+      "expectedStatus": 400,
+      "changeId": null
+    },
+    {
+      "caseId": "N5",
+      "decision": "reuse",
+      "expectedStatus": 400,
+      "changeId": null
+    },
+    {
+      "caseId": "S1",
+      "decision": "revise",
+      "expectedStatus": 400,
+      "changeId": "eval-S"
+    },
+    {
+      "caseId": "M1",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "M2",
+      "decision": "revise",
+      "expectedStatus": 400,
+      "changeId": "eval-M"
+    },
+    {
+      "caseId": "M3",
+      "decision": "reuse",
+      "expectedStatus": 400,
+      "changeId": null
+    },
+    {
+      "caseId": "F1",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "F2",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "F3",
+      "decision": "reuse",
+      "expectedStatus": 400,
+      "changeId": null
+    }
+  ],
+  "coveragePoints": [
+    {
+      "pointId": "T1",
+      "changeId": "eval-N",
+      "method": "POST",
+      "path": "/renewals/preview",
+      "location": "body",
+      "field": "days",
+      "predicate": "equal",
+      "value": 14,
+      "expectedStatus": 200
+    },
+    {
+      "pointId": "T2",
+      "changeId": "eval-N",
+      "method": "POST",
+      "path": "/renewals/preview",
+      "location": "body",
+      "field": "days",
+      "predicate": "equal",
+      "value": 15,
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "T3",
+      "changeId": "eval-N",
+      "method": "POST",
+      "path": "/renewals/preview",
+      "location": "body",
+      "field": "days",
+      "predicate": "equal",
+      "value": 30,
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "T4",
+      "changeId": "eval-S",
+      "method": "POST",
+      "path": "/seats/check",
+      "location": "body",
+      "field": "roomId",
+      "predicate": "absent",
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "T5",
+      "changeId": "eval-S",
+      "method": "POST",
+      "path": "/seats/check",
+      "location": "body",
+      "field": "roomId",
+      "predicate": "non_empty_string",
+      "example": "A101",
+      "expectedStatus": 200
+    },
+    {
+      "pointId": "T6",
+      "changeId": "eval-M",
+      "method": "GET",
+      "path": "/notices",
+      "location": "query",
+      "field": "category",
+      "predicate": "equal",
+      "value": "NEWS",
+      "expectedStatus": 200
+    },
+    {
+      "pointId": "T7",
+      "changeId": "eval-M",
+      "method": "GET",
+      "path": "/notices",
+      "location": "query",
+      "field": "category",
+      "predicate": "equal",
+      "value": "EVENT",
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "T8",
+      "changeId": "eval-M",
+      "method": "GET",
+      "path": "/notices",
+      "location": "query",
+      "field": "category",
+      "predicate": "equal",
+      "value": "SERVICE",
+      "expectedStatus": 200
+    }
+  ]
+}

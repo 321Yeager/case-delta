@@ -1,0 +1,7 @@
+/target/
+/.runtime/
+/data/
+/.idea/
+*.iml
+*.log
+.env

@@ -1,0 +1,133 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "校园图书馆系统",
+    "version": "2.0.0",
+    "description": "合成接口约定。只校验请求字段，合法请求返回 200，违反给定字段约束返回 400。只使用文档列出的字段。"
+  },
+  "paths": {
+    "/renewals/preview": {
+      "post": {
+        "summary": "续借天数预览",
+        "operationId": "eval_N",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 14
+                  }
+                },
+                "required": [
+                  "days"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/seats/check": {
+      "post": {
+        "summary": "座位预约校验",
+        "operationId": "eval_S",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "roomId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "roomId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notices": {
+      "get": {
+        "summary": "公告查询",
+        "operationId": "eval_M",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEWS",
+                "SERVICE"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/branches": {
+      "get": {
+        "summary": "分馆列表查询",
+        "operationId": "eval_F",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "校园图书馆系统",
+    "version": "2.0.0",
+    "description": "合成接口约定。只校验请求字段，合法请求返回 200，违反给定字段约束返回 400。只使用文档列出的字段。"
+  },
+  "paths": {
+    "/books": {
+      "get": {
+        "summary": "图书查询",
+        "operationId": "dev_B",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "size",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        ]
+      }
+    },
+    "/loans": {
+      "get": {
+        "summary": "借阅记录查询",
+        "operationId": "dev_L",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "readerId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/holds/preview": {
+      "post": {
+        "summary": "预约取书预览",
+        "operationId": "dev_P",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "site": {
+                    "type": "string",
+                    "enum": [
+                      "MAIN",
+                      "EAST"
+                    ]
+                  }
+                },
+                "required": [
+                  "site"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "图书分类查询",
+        "operationId": "dev_C",
+        "responses": {
+          "200": {
+            "description": "请求符合约束"
+          },
+          "400": {
+            "description": "请求参数不符合约束"
+          }
+        }
+      }
+    }
+  }
+}

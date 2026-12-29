@@ -1,0 +1,506 @@
+{
+  "run": {
+    "id": "153d6dc0-59f0-461b-8bb8-5c57974e10f5",
+    "createdAt": "2026-12-24T14:06:31.756541Z",
+    "mode": "A",
+    "analysis": {
+      "sourceId": "eval",
+      "title": "校园图书馆评测样本",
+      "oldVersion": "1.0.0",
+      "newVersion": "2.0.0",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/renewals/preview",
+          "title": "续借天数预览",
+          "fields": {
+            "days": {
+              "name": "days",
+              "type": "integer",
+              "required": true,
+              "minimum": 1,
+              "maximum": 14,
+              "choices": []
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/seats/check",
+          "title": "座位预约校验",
+          "fields": {
+            "roomId": {
+              "name": "roomId",
+              "type": "string",
+              "required": true,
+              "minLength": 1,
+              "choices": []
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/notices",
+          "title": "公告查询",
+          "fields": {
+            "category": {
+              "name": "category",
+              "type": "string",
+              "required": true,
+              "choices": [
+                "NEWS",
+                "SERVICE"
+              ]
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/branches",
+          "title": "分馆列表查询",
+          "fields": {
+            "page": {
+              "name": "page",
+              "type": "integer",
+              "required": true,
+              "minimum": 1,
+              "maximum": 10,
+              "choices": []
+            }
+          }
+        }
+      ],
+      "changes": [
+        {
+          "method": "POST",
+          "path": "/renewals/preview",
+          "field": "days",
+          "rule": "maximum",
+          "before": 30,
+          "after": 14
+        },
+        {
+          "method": "POST",
+          "path": "/seats/check",
+          "field": "roomId",
+          "rule": "required",
+          "before": false,
+          "after": true
+        },
+        {
+          "method": "GET",
+          "path": "/notices",
+          "field": "category",
+          "rule": "enum",
+          "before": [
+            "EVENT",
+            "NEWS"
+          ],
+          "after": [
+            "NEWS",
+            "SERVICE"
+          ]
+        }
+      ],
+      "proposals": [
+        {
+          "request": {
+            "caseId": "N1",
+            "method": "POST",
+            "path": "/renewals/preview",
+            "body": {
+              "days": 7
+            },
+            "expectedStatus": 200
+          },
+          "action": "reuse",
+          "oldStatus": 200,
+          "reason": "符合新版约束"
+        },
+        {
+          "request": {
+            "caseId": "N2",
+            "method": "POST",
+            "path": "/renewals/preview",
+            "body": {
+              "days": 15
+            },
+            "expectedStatus": 400
+          },
+          "action": "revise",
+          "oldStatus": 200,
+          "reason": "days 超过上限 14"
+        },
+        {
+          "request": {
+            "caseId": "N3",
+            "method": "POST",
+            "path": "/renewals/preview",
+            "body": {
+              "days": 30
+            },
+            "expectedStatus": 400
+          },
+          "action": "revise",
+          "oldStatus": 200,
+          "reason": "days 超过上限 14"
+        },
+        {
+          "request": {
+            "caseId": "N4",
+            "method": "POST",
+            "path": "/renewals/preview",
+            "body": {
+              "days": 31
+            },
+            "expectedStatus": 400
+          },
+          "action": "reuse",
+          "oldStatus": 400,
+          "reason": "days 超过上限 14"
+        },
+        {
+          "request": {
+            "caseId": "N5",
+            "method": "POST",
+            "path": "/renewals/preview",
+            "body": {
+              "days": 0
+            },
+            "expectedStatus": 400
+          },
+          "action": "reuse",
+          "oldStatus": 400,
+          "reason": "days 低于下限 1"
+        },
+        {
+          "request": {
+            "caseId": "S1",
+            "method": "POST",
+            "path": "/seats/check",
+            "body": {},
+            "expectedStatus": 400
+          },
+          "action": "revise",
+          "oldStatus": 200,
+          "reason": "缺少必填字段 roomId"
+        },
+        {
+          "request": {
+            "caseId": "M1",
+            "method": "GET",
+            "path": "/notices",
+            "query": {
+              "category": "NEWS"
+            },
+            "expectedStatus": 200
+          },
+          "action": "reuse",
+          "oldStatus": 200,
+          "reason": "符合新版约束"
+        },
+        {
+          "request": {
+            "caseId": "M2",
+            "method": "GET",
+            "path": "/notices",
+            "query": {
+              "category": "EVENT"
+            },
+            "expectedStatus": 400
+          },
+          "action": "revise",
+          "oldStatus": 200,
+          "reason": "category 不接受 EVENT"
+        },
+        {
+          "request": {
+            "caseId": "M3",
+            "method": "GET",
+            "path": "/notices",
+            "query": {
+              "category": "OTHER"
+            },
+            "expectedStatus": 400
+          },
+          "action": "reuse",
+          "oldStatus": 400,
+          "reason": "category 不接受 OTHER"
+        },
+        {
+          "request": {
+            "caseId": "F1",
+            "method": "GET",
+            "path": "/branches",
+            "query": {
+              "page": 1
+            },
+            "expectedStatus": 200
+          },
+          "action": "reuse",
+          "oldStatus": 200,
+          "reason": "符合新版约束"
+        },
+        {
+          "request": {
+            "caseId": "F2",
+            "method": "GET",
+            "path": "/branches",
+            "query": {
+              "page": 10
+            },
+            "expectedStatus": 200
+          },
+          "action": "reuse",
+          "oldStatus": 200,
+          "reason": "符合新版约束"
+        },
+        {
+          "request": {
+            "caseId": "F3",
+            "method": "GET",
+            "path": "/branches",
+            "query": {
+              "page": 11
+            },
+            "expectedStatus": 400
+          },
+          "action": "reuse",
+          "oldStatus": 400,
+          "reason": "page 超过上限 10"
+        }
+      ],
+      "executable": true
+    },
+    "generation": {
+      "batch": {
+        "state": "completed",
+        "detail": "只复用或修订历史请求。",
+        "candidates": []
+      },
+      "additions": [],
+      "rejected": []
+    },
+    "outcomes": [
+      {
+        "request": {
+          "caseId": "N1",
+          "method": "POST",
+          "path": "/renewals/preview",
+          "body": {
+            "days": 7
+          },
+          "expectedStatus": 200
+        },
+        "action": "reuse",
+        "oldStatus": 200,
+        "reason": "符合新版约束",
+        "actualStatus": 200,
+        "points": []
+      },
+      {
+        "request": {
+          "caseId": "N2",
+          "method": "POST",
+          "path": "/renewals/preview",
+          "body": {
+            "days": 15
+          },
+          "expectedStatus": 400
+        },
+        "action": "revise",
+        "oldStatus": 200,
+        "reason": "days 超过上限 14",
+        "actualStatus": 400,
+        "points": [
+          "T2"
+        ]
+      },
+      {
+        "request": {
+          "caseId": "N3",
+          "method": "POST",
+          "path": "/renewals/preview",
+          "body": {
+            "days": 30
+          },
+          "expectedStatus": 400
+        },
+        "action": "revise",
+        "oldStatus": 200,
+        "reason": "days 超过上限 14",
+        "actualStatus": 400,
+        "points": [
+          "T3"
+        ]
+      },
+      {
+        "request": {
+          "caseId": "N4",
+          "method": "POST",
+          "path": "/renewals/preview",
+          "body": {
+            "days": 31
+          },
+          "expectedStatus": 400
+        },
+        "action": "reuse",
+        "oldStatus": 400,
+        "reason": "days 超过上限 14",
+        "actualStatus": 400,
+        "points": []
+      },
+      {
+        "request": {
+          "caseId": "N5",
+          "method": "POST",
+          "path": "/renewals/preview",
+          "body": {
+            "days": 0
+          },
+          "expectedStatus": 400
+        },
+        "action": "reuse",
+        "oldStatus": 400,
+        "reason": "days 低于下限 1",
+        "actualStatus": 400,
+        "points": []
+      },
+      {
+        "request": {
+          "caseId": "S1",
+          "method": "POST",
+          "path": "/seats/check",
+          "body": {},
+          "expectedStatus": 400
+        },
+        "action": "revise",
+        "oldStatus": 200,
+        "reason": "缺少必填字段 roomId",
+        "actualStatus": 400,
+        "points": [
+          "T4"
+        ]
+      },
+      {
+        "request": {
+          "caseId": "M1",
+          "method": "GET",
+          "path": "/notices",
+          "query": {
+            "category": "NEWS"
+          },
+          "expectedStatus": 200
+        },
+        "action": "reuse",
+        "oldStatus": 200,
+        "reason": "符合新版约束",
+        "actualStatus": 200,
+        "points": [
+          "T6"
+        ]
+      },
+      {
+        "request": {
+          "caseId": "M2",
+          "method": "GET",
+          "path": "/notices",
+          "query": {
+            "category": "EVENT"
+          },
+          "expectedStatus": 400
+        },
+        "action": "revise",
+        "oldStatus": 200,
+        "reason": "category 不接受 EVENT",
+        "actualStatus": 400,
+        "points": [
+          "T7"
+        ]
+      },
+      {
+        "request": {
+          "caseId": "M3",
+          "method": "GET",
+          "path": "/notices",
+          "query": {
+            "category": "OTHER"
+          },
+          "expectedStatus": 400
+        },
+        "action": "reuse",
+        "oldStatus": 400,
+        "reason": "category 不接受 OTHER",
+        "actualStatus": 400,
+        "points": []
+      },
+      {
+        "request": {
+          "caseId": "F1",
+          "method": "GET",
+          "path": "/branches",
+          "query": {
+            "page": 1
+          },
+          "expectedStatus": 200
+        },
+        "action": "reuse",
+        "oldStatus": 200,
+        "reason": "符合新版约束",
+        "actualStatus": 200,
+        "points": []
+      },
+      {
+        "request": {
+          "caseId": "F2",
+          "method": "GET",
+          "path": "/branches",
+          "query": {
+            "page": 10
+          },
+          "expectedStatus": 200
+        },
+        "action": "reuse",
+        "oldStatus": 200,
+        "reason": "符合新版约束",
+        "actualStatus": 200,
+        "points": []
+      },
+      {
+        "request": {
+          "caseId": "F3",
+          "method": "GET",
+          "path": "/branches",
+          "query": {
+            "page": 11
+          },
+          "expectedStatus": 400
+        },
+        "action": "reuse",
+        "oldStatus": 400,
+        "reason": "page 超过上限 10",
+        "actualStatus": 400,
+        "points": []
+      }
+    ],
+    "metrics": {
+      "executed": 12,
+      "passed": 12,
+      "truePositive": 4,
+      "falsePositive": [],
+      "falseNegative": [],
+      "covered": [
+        "T2",
+        "T3",
+        "T4",
+        "T6",
+        "T7"
+      ],
+      "missed": [
+        "T1",
+        "T5",
+        "T8"
+      ]
+    }
+  }
+}

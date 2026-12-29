@@ -1,0 +1,205 @@
+{
+  "group": "dev",
+  "status": "AI 辅助拟定，待学生独立复核",
+  "changes": [
+    {
+      "changeId": "dev-B",
+      "method": "GET",
+      "path": "/books",
+      "location": "query",
+      "field": "size",
+      "rule": "maximum",
+      "from": 50,
+      "to": 20
+    },
+    {
+      "changeId": "dev-L",
+      "method": "GET",
+      "path": "/loans",
+      "location": "query",
+      "field": "readerId",
+      "rule": "required",
+      "from": false,
+      "to": true
+    },
+    {
+      "changeId": "dev-P",
+      "method": "POST",
+      "path": "/holds/preview",
+      "location": "body",
+      "field": "site",
+      "rule": "enum",
+      "from": [
+        "MAIN",
+        "WEST"
+      ],
+      "to": [
+        "MAIN",
+        "EAST"
+      ]
+    }
+  ],
+  "v2Decisions": [
+    {
+      "caseId": "B1",
+      "decision": "reuse",
+      "expectedStatus": 400,
+      "changeId": null
+    },
+    {
+      "caseId": "B2",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "B3",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "B4",
+      "decision": "revise",
+      "expectedStatus": 400,
+      "changeId": "dev-B"
+    },
+    {
+      "caseId": "B5",
+      "decision": "reuse",
+      "expectedStatus": 400,
+      "changeId": null
+    },
+    {
+      "caseId": "L1",
+      "decision": "revise",
+      "expectedStatus": 400,
+      "changeId": "dev-L"
+    },
+    {
+      "caseId": "L2",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "L3",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "P1",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    },
+    {
+      "caseId": "P2",
+      "decision": "revise",
+      "expectedStatus": 400,
+      "changeId": "dev-P"
+    },
+    {
+      "caseId": "P3",
+      "decision": "reuse",
+      "expectedStatus": 400,
+      "changeId": null
+    },
+    {
+      "caseId": "C1",
+      "decision": "reuse",
+      "expectedStatus": 200,
+      "changeId": null
+    }
+  ],
+  "coveragePoints": [
+    {
+      "pointId": "D1",
+      "changeId": "dev-B",
+      "method": "GET",
+      "path": "/books",
+      "location": "query",
+      "field": "size",
+      "predicate": "equal",
+      "value": 20,
+      "expectedStatus": 200
+    },
+    {
+      "pointId": "D2",
+      "changeId": "dev-B",
+      "method": "GET",
+      "path": "/books",
+      "location": "query",
+      "field": "size",
+      "predicate": "equal",
+      "value": 21,
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "D3",
+      "changeId": "dev-B",
+      "method": "GET",
+      "path": "/books",
+      "location": "query",
+      "field": "size",
+      "predicate": "equal",
+      "value": 50,
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "D4",
+      "changeId": "dev-L",
+      "method": "GET",
+      "path": "/loans",
+      "location": "query",
+      "field": "readerId",
+      "predicate": "absent",
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "D5",
+      "changeId": "dev-L",
+      "method": "GET",
+      "path": "/loans",
+      "location": "query",
+      "field": "readerId",
+      "predicate": "non_empty_string",
+      "example": "R01",
+      "expectedStatus": 200
+    },
+    {
+      "pointId": "D6",
+      "changeId": "dev-P",
+      "method": "POST",
+      "path": "/holds/preview",
+      "location": "body",
+      "field": "site",
+      "predicate": "equal",
+      "value": "MAIN",
+      "expectedStatus": 200
+    },
+    {
+      "pointId": "D7",
+      "changeId": "dev-P",
+      "method": "POST",
+      "path": "/holds/preview",
+      "location": "body",
+      "field": "site",
+      "predicate": "equal",
+      "value": "WEST",
+      "expectedStatus": 400
+    },
+    {
+      "pointId": "D8",
+      "changeId": "dev-P",
+      "method": "POST",
+      "path": "/holds/preview",
+      "location": "body",
+      "field": "site",
+      "predicate": "equal",
+      "value": "EAST",
+      "expectedStatus": 200
+    }
+  ]
+}

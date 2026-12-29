@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>CaseDelta · 接口变更分析</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container top-content">
+      <a class="brand" href="#analysis" aria-label="CaseDelta 首页"><i aria-hidden="true"></i>CaseDelta</a>
+      <nav aria-label="主要功能">
+        <a href="#analysis" data-tab="analysis">变更分析</a>
+        <a href="#review" data-tab="review">用例审核</a>
+        <a href="#history" data-tab="history">实验记录</a>
+      </nav>
+      <button class="system" id="model" data-act="model"><i class="dot"></i>模型连接</button>
+    </div>
+  </header>
+  <main id="main" class="container"><p class="placeholder">正在读取本地接口样本…</p></main>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
